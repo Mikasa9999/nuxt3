@@ -44,7 +44,7 @@
       <span class="text-blue-500 cursor-pointer underline" @click="navigateTo('/generate')">
         去体验
       </span>
-      <span class="text-blue-500 cursor-pointer underline" @click="navigateTo('/1/login')">
+      <span class="text-blue-500 cursor-pointer underline" @click="navigateTo('/login')">
         去登录
       </span>
     </div>

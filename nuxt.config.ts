@@ -12,4 +12,13 @@ export default defineNuxtConfig({
   },
   
   plugins: ['~/plugins/element-plus.js'],
+  
+
+   devServer: {
+    host: '0.0.0.0',  // 允许外部访问
+    port: 3000        // 指定端口
+  },
+  
 })
+
+

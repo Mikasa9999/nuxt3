@@ -45,7 +45,7 @@ const onSubmit = async () => {
         })
         ElMessage.success('注册成功 🎉')
         console.log('注册返回:', res)
-        navigateTo('/1/login') // 注册后跳转到登录页
+        navigateTo('/login') // 注册后跳转到登录页
       } catch (err: any) {
         ElMessage.error(err?.data?.error || '注册失败')
       }

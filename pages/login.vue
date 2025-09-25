@@ -45,7 +45,7 @@ const onSubmit = async () => {
   await formRef.value.validate(async (valid) => {
     if (valid) {
       try {
-        const res = await $fetch<LoginResponse>('http://localhost:3001/backend/api/login', {//后续改成相对路径
+        const res = await $fetch<LoginResponse>('/backend/api/login', {//后续改成相对路径
           method: 'POST',
           body: { email: form.email, password: form.password }
         })
@@ -112,7 +112,7 @@ const onSubmit = async () => {
         还没有账号？
         <a
           class="text-blue-500 hover:underline cursor-pointer"
-          @click="navigateTo('/1/register')"
+          @click="navigateTo('/register')"
         >
           去注册
         </a>
