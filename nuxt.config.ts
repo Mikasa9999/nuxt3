@@ -4,7 +4,7 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
     '@nuxtjs/tailwindcss',
-    '@pinia/nuxt', // 启用 Tailwind CSS 模块
+    '@pinia/nuxt',// 启用 Tailwind CSS 模块
   ],
 
   runtimeConfig: {

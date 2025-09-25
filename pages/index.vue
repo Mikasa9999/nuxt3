@@ -1,11 +1,12 @@
 <template>
-  <div class="flex  flex-col  min-h-screen bg-gray-100 p-8">
+  <div class="flex  flex-col  bg-gray-100 p-8">
     <!-- 标题 -->
-    <h1 class="text-3xl font-bold text-gray-800 mb-8">欢迎</h1>
-
+    <h1 class="text-2xl font-bold text-blue-600 mb-8">欢迎使用通义万象文生图！</h1>
+<br >
+<br >
     <!-- 轮播图 -->
-   <div class="block w-[600px] text-center mx-auto bg-blue-200">
-      <el-carousel height="300px"  indicator-position="outside" >
+   <div class="block w-[1000px] text-center mx-auto bg-blue-200">
+      <el-carousel height="500px"   >
         <el-carousel-item v-for="item in banners" :key="item.id">
           <div class="relative w-full h-full">
             <!-- 图片 -->
@@ -17,9 +18,9 @@
 
             <!-- 文字覆盖层 -->
             <div
-              class="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 text-white text-center py-2 rounded-b-lg"
-            >
-              <p class="text-base font-semibold">{{ item.text }}</p>
+              class="absolute bottom-5 left-0 w-full text-white text-center py-2 rounded-b-lg"
+            > 
+              <p class="text-2xl text-red-800 !text-red-800">{{ item.text }}</p>
             </div>
           </div>
         </el-carousel-item>
@@ -29,31 +30,51 @@
      <br>
      <br>
     
-<div class="flex justify-center">
-  <el-button type="primary" @click="navigateTo('/1/login')" class="w-48">
-    去登录
-  </el-button>
+
+
+<div class="text-center mb-8">
+      <h2 class="text-xl font-semibold text-gray-700 mb-4">体验不同风格的文字生成图片</h2>
+      <p class="text-gray-600">
+        我们提供了多种风格的文字生成图片体验，您可以选择合适的风格进行创作。点击以下链接开始您的创作之旅，登录后可以收藏您的作品。
+      </p>
+    </div>
+
+    <!-- 下划线链接 -->
+    <div class="flex justify-center space-x-4">
+      <span class="text-blue-500 cursor-pointer underline" @click="navigateTo('/generate')">
+        去体验
+      </span>
+      <span class="text-blue-500 cursor-pointer underline" @click="navigateTo('/1/login')">
+        去登录
+      </span>
+    </div>
+
 </div>
 
-  </div>
+  
 </template>
 
 <script setup lang="ts">
 const banners = [
   {
     id: 1,
-    text: '轻松管理任务，高效办公',
+    text: '中国画',
     image: '/images/1.png'
   },
   {
     id: 2,
-    text: '数据报表，一目了然',
+    text: '动画风',
     image: '/images/2.png'
   },
   {
     id: 3,
-    text: '团队协作，畅快沟通',
+    text: '素描',
     image: '/images/3.png'
+  },
+  {
+    id: 4,
+    text: '写实',
+    image: '/images/4.png'
   }
 ]
 

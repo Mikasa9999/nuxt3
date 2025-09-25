@@ -164,59 +164,62 @@ const addToFavorites = async (title: string, url: string) => {
 
 
 <template>
-  <div class="p-6">
-    <h1 class="text-2xl font-bold mb-6">通义万相 - 文生图</h1>
+  <div class="p-6 flex flex-col md:flex-row gap-6 ">
+    <!-- 左侧选择区域 -->
+    <div class="flex-none bg-white p-6 rounded-lg shadow-md w-full md:w-1/3 h-full ">
+      <h1 class="text-2xl font-bold text-gray-500 mb-6">通义万相 - 文生图</h1>
 
-    <!-- 表单 -->
-    <el-form :model="form" label-width="100px" class="max-w-xl">
-      <el-form-item label="提示词">
-        <el-input
-          v-model="form.prompt"
-          type="textarea"
-          :rows="4"
-          placeholder="请输入描述，例如：一只坐着的橘黄色猫"
-        />
-      </el-form-item>
-
-      <el-form-item label="风格">
-        <el-select v-model="form.style" placeholder="选择风格">
-          <el-option
-            v-for="item in styles"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
+      <el-form :model="form" label-width="100px">
+        <el-form-item label="提示词">
+          <el-input
+            v-model="form.prompt"
+            type="textarea"
+            :rows="10"
+            placeholder="请输入描述，例如：一只坐着的橘黄色猫"
+            class="w-full"
           />
-        </el-select>
-      </el-form-item>
+        </el-form-item>
 
-      <el-form-item label="分辨率">
-        <el-select v-model="form.size" placeholder="选择分辨率">
-          <el-option
-            v-for="item in sizes"
-            :key="item.value"
-            :label="item.label"
-            :value="item.value"
-          />
-        </el-select>
-      </el-form-item>
+        <el-form-item label="风格">
+          <el-select v-model="form.style" placeholder="选择风格" class="w-full">
+            <el-option
+              v-for="item in styles"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+        </el-form-item>
 
-      <el-form-item>
-        <el-button type="primary" @click="generateImage" :loading="loading">
-          生成图片
-        </el-button>
-      </el-form-item>
-    </el-form>
+        <el-form-item label="分辨率">
+          <el-select v-model="form.size" placeholder="选择分辨率" class="w-full">
+            <el-option
+              v-for="item in sizes"
+              :key="item.value"
+              :label="item.label"
+              :value="item.value"
+            />
+          </el-select>
+        </el-form-item>
 
-    <!-- 展示结果 -->
-    <div v-if="imageUrl" class="mt-8">
-      <h2 class="text-lg font-bold mb-3">生成结果</h2>
-      <img :src="imageUrl" alt="生成结果" class="rounded shadow-lg max-w-full" />
+        <el-form-item>
+          <el-button type="primary" @click="generateImage" :loading="loading" class="w-full">
+            生成图片
+          </el-button>
+        </el-form-item>
+      </el-form>
+    </div>
 
-      <div class="mt-4 flex space-x-4">
-        <el-button
-        type="success"
-       @click="addToFavorites(form.prompt, imageUrl!)"> 收藏</el-button>
-        <el-button type="info" @click="downloadImage">下载</el-button>
+    <!-- 右侧展示区域 -->
+    <div class="flex-1 bg-gray-50 p-6 rounded-lg shadow-md w-full h-full min-h-[700px]" >
+      <h2 v-if="imageUrl" class="text-lg font-bold text-gray-800 mb-4">生成结果</h2>
+      <div v-if="imageUrl" class="flex justify-center items-center flex-col gap-4">
+        <img :src="imageUrl" alt="生成结果" class="max-w-full h-auto rounded-lg shadow-lg" />
+
+        <div class="flex gap-4 mt-4">
+          <el-button type="success" @click="addToFavorites(form.prompt, imageUrl!)">收藏</el-button>
+          <el-button type="info" @click="downloadImage">下载</el-button>
+        </div>
       </div>
     </div>
   </div>

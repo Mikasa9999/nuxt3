@@ -3,7 +3,7 @@ const version = 'v1.0.0' // 你可以改成动态读取 package.json 的版本
 </script>
 
 <template>
-  <div class="max-w-3xl mx-auto p-6 bg-white rounded shadow">
+  <div class="max-w-8xl h-full mx-auto p-6 bg-white rounded shadow">
     <h1 class="text-3xl font-bold mb-6 text-gray-800">关于本项目</h1>
 
     <!-- 作者信息 -->
